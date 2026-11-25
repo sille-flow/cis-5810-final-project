@@ -6,3 +6,10 @@ __pycache__/
 /data/recordings/
 
 .venv/
+.ipynb_checkpoints/
+data/raw/
+data/references/**/*.mp4
+data/references/**/*.mov
+data/references/**/*.avi
+!data/references/**/.gitkeep
+models/*.task
