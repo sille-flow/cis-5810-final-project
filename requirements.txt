@@ -2,3 +2,5 @@ numpy
 opencv-python
 mediapipe
 matplotlib
+scipy  # label verification only
+scikit-learn  # temporal-model training only

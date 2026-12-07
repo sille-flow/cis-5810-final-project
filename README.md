@@ -29,6 +29,17 @@ at acceptable depth. A separate squat provides calibration. The hybrid was
 developed using these clips; we have not evaluated on a separate test set.
 See the report for per-clip results and limitations.
 
+## Learned temporal counter (post-midpoint)
+
+A learned squat counter (MediaPipe landmarks -> 1 s causal window MLP ->
+hysteresis) is trained on MM-Fit and FIT3D squats with subject-disjoint splits.
+On held-out clips it counts MM-Fit test 15/15 and FIT3D test 4/4 exactly,
+vs 7/15 and 2/4 for the hybrid. Try it with
+`python scripts/demo/demo_squat.py --method temporal_model --compare`.
+Workflow, label fixes (FIT3D counts are markers - 1) and limitations:
+[docs/temporal_model.md](docs/temporal_model.md); tables:
+`data/results/temporal_model/comparison.md`.
+
 ## Run
 
 Install Python dependencies from `requirements.txt` into `.venv`.

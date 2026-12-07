@@ -15,7 +15,9 @@ data/
   annotations/                Annotation CSVs, versioned
     legacy/                   Optional detailed event-label inventory
   videos/squat/               29 original RGB videos
-  datasets/mm-fit/             Downloaded skeleton/wearable data, not scored
+  datasets/mmfit_rgb_sets/     Extracted MM-Fit exercise clips and label CSVs
+  datasets/fit3d_train/        FIT3D RGB videos, repetition annotations and pose GT
+  datasets/training_manifest.csv Unified clip labels, groups, cameras and splits
   models/                     MediaPipe model
   templates/                  Experimental phase templates
   cache/poses/                Current pose caches
@@ -30,6 +32,11 @@ data/
 The annotation CSVs and this guide are versioned. Videos, models, caches,
 results, reports, and backups are ignored by Git. Run `make report` from the
 repository root to regenerate the current results and report.
+
+The MM-Fit/FIT3D videos and generated training manifest are also local-only.
+Rebuild the unified metadata catalog with
+`python scripts/data/build_training_manifest.py`; see
+[`docs/dataset_training.md`](../docs/dataset_training.md) for split and model-input guidance.
 
 The [focused review player](review/pilot.html) shows the seven pilot videos;
 [index.html](review/index.html) covers all 29. Its sampled-frame notes and
