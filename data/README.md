@@ -1,7 +1,9 @@
 # Project data
 
-Only the annotation files in `annotations/` and this guide are versioned.
-Everything else here is local (large or regenerated) and ignored by Git.
+Everything in this folder is versioned (videos, models, pose caches, results
+and reports) except `datasets/`, which holds third-party MM-Fit and FIT3D data
+too large for GitHub, and the older annotation sheets listed in the root
+`.gitignore`.
 
 ```text
 data/

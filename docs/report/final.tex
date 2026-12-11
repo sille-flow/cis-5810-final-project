@@ -1,0 +1,491 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,array,graphicx,amsmath,xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\captionsetup{hypcap=false}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{HTML}{20354C}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.25em,itemsep=2pt,topsep=3pt}
+\hypersetup{pdftitle={Real-Time Gym Form Correction: Final Report},pdfauthor={Ellis Charles and Kevin Xue}}
+% Figures are produced by scripts/report/final_figures.py (run from the repo root).
+\graphicspath{{figures/}{docs/report/figures/}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Real-Time Gym Form Correction}\par
+\vspace{5pt}
+{\large CIS 5810 Final Project Report --- Group 53}\par
+\vspace{5pt}
+Ellis Charles: \texttt{chaelli@engineering.upenn.edu}\\
+Kevin Xue: \texttt{kevinxue@engineering.upenn.edu}\\
+\vspace{3pt}
+December 10, 2026
+\end{center}
+
+\section*{Summary}
+We built a webcam application that counts squats and gives feedback on each
+rep. At the midpoint, our best counter was a hand-tuned hybrid that used the
+2D knee angle for counting and a calibrated reference squat for depth. It had
+a counting error (MAE) of 0.67 reps per clip, but only on six development
+clips. After the midpoint we did four more iterations. \textbf{(5)} We
+assembled 96 labeled squat recordings from the public MM-Fit and FIT3D
+datasets, fixed an off-by-one error in the FIT3D counts, and re-scored the
+hybrid. It counted only 23\% of MM-Fit clips and 22\% of FIT3D clips exactly,
+mostly because the 2D knee angle barely changes when the camera faces the
+person. \textbf{(6)} Using the 3D knee angle in a threshold rule fixed most
+MM-Fit clips (95\% exact) but not FIT3D (38\%). \textbf{(7)} A small learned
+temporal model over a one-second pose window, followed by a hysteresis
+counter, counted 98\% of MM-Fit and 78\% of FIT3D clips exactly under grouped
+cross-validation, with a median delay of 0.07\,s after each rep. \textbf{(8)}
+We recorded 18 sets of good, shallow, and forward-lean squats from three camera
+angles and trained a per-rep form classifier. With a whole camera view held
+out, a random forest reached 0.94 balanced accuracy, compared with 0.55 for
+fixed coaching thresholds. The live demo now shows the rep count and a
+verdict for each rep, such as ``Go deeper'' or ``Keep chest up''.
+
+\section{Problem definition and audience}
+We built the application for people exercising without a trainer who want
+feedback on their squat form and an automatic rep count. It uses a laptop or
+phone camera to count completed squats and identify common faults in each
+rep. Since users may place the camera in different positions, we aimed to
+support front, side, and oblique views, handle brief tracking loss, and run
+in real time on a laptop CPU.
+
+We define a completed rep as a full stand--down--stand cycle. We judge form
+by three faults that bodyweight users commonly show and that a single camera
+can see: insufficient depth (hip crease above knee level), excessive forward
+lean of the torso, and knee cave (knees collapsing inward). We did not record
+knee cave in the end (Section~\ref{sec:form}). The system is a training aid,
+not an injury-risk or clinical assessment tool, and our thresholds are coaching
+heuristics rather than validated standards.
+
+\section{Solution and pipeline}
+\label{sec:pipeline}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=ink,rounded corners=2pt,fill=ink!6,align=center,font=\footnotesize,
+              minimum height=1.1cm,minimum width=2.55cm,inner sep=3pt},
+  arr/.style={-{Stealth[length=5pt]},thick,ink},
+  lab/.style={font=\scriptsize,text=ink}]
+\node[box] (cam) {Webcam or\\video frames};
+\node[box,right=0.42cm of cam] (mp) {MediaPipe Pose Lite\\2D + 3D landmarks};
+\node[box,right=0.42cm of mp] (feat) {29 features\\per frame,\\resampled to 30\,Hz};
+\node[box,right=0.42cm of feat] (mlp) {MLP on 1\,s window\\$\rightarrow p(\mathrm{down})$\\+ hysteresis counter};
+\node[box,right=0.42cm of mlp] (form) {14 per-rep 3D\\features $\rightarrow$\\form classifier};
+\node[box,minimum height=0.75cm,minimum width=5.5cm,below=0.6cm of $(mlp.south)!0.5!(form.south)$] (ui)
+  {Overlay: skeleton, rep count, per-rep cue,\\good / needs-work tally};
+\draw[arr] (cam) -- (mp);
+\draw[arr] (mp) -- (feat);
+\draw[arr] (feat) -- (mlp);
+\draw[arr] (mlp) -- node[above,lab]{rep} (form);
+\draw[arr] (mlp.south) -- node[left,lab]{count} (mlp.south |- ui.north);
+\draw[arr] (form.south) -- node[right,lab]{verdict} (form.south |- ui.north);
+\end{tikzpicture}
+\captionof{figure}{Final pipeline. The counter and form classifier use only
+MediaPipe outputs, so the same code runs offline on cached poses and live on
+the webcam. The midpoint hybrid remains available with
+\texttt{-{}-compare} as a reference count.}
+\end{center}
+
+\textbf{Pose estimation.} We use the pretrained MediaPipe Pose Landmarker
+Lite model~\cite{bazarevsky2020,mediapipe}, which returns 33 image landmarks and
+33 metric 3D ``world'' landmarks per frame. We do not retrain it. Pose results
+are cached per video so every method is scored on identical inputs.
+
+\textbf{Rep counter.} Each frame becomes 29 features: hip-centered,
+torso-scaled image positions and visibilities of the shoulders, hips, knees,
+and ankles, the left and right 3D knee and hip angles, and a presence flag.
+Frames are resampled to 30\,Hz. A two-layer perceptron (64 and 32 units) reads
+the last 30 frames (one second, causal) and outputs $p(\mathrm{down})$, the
+probability that the person is in the lower half of a squat. A rep is counted
+when $p$ rises above 0.7 and later falls below 0.2, provided the person stayed
+down for at least 0.15\,s. A tracking gap longer than 1\,s abandons the current
+rep. Inference is plain NumPy, so the demo needs no deep-learning framework.
+
+\textbf{Form classifier.} When a rep is counted, the demo takes the last few
+seconds of 3D landmarks and computes 14 features around the bottom of the rep:
+knee and hip angles, hip height and hip drop relative to standing, torso and
+shin incline, knee-to-ankle width ratio, heel rise, left--right asymmetry,
+duration, and tracking coverage. A random forest maps these to \emph{good},
+\emph{shallow}, or \emph{forward lean}, and the overlay shows the matching cue
+(Figure~\ref{fig:demo}).
+
+\begin{center}
+\includegraphics[width=0.86\linewidth]{demo_frames.jpg}
+\captionof{figure}{Frames from a recorded live session. Top left: at the bottom
+of a rep, the counter is in the down state (yellow bar). Top right: rep 5 is
+counted and judged good. Bottom left: rep 6 is flagged ``Keep chest up''.
+Bottom right: from the front, rep 12 is flagged ``Go deeper''.
+Percentages are the classifier's confidence.}
+\label{fig:demo}
+\end{center}
+
+\textbf{Data.} Table~\ref{tab:data} lists the four sources. The public-data
+splits keep FIT3D subjects and MM-Fit sessions separate. For our form
+recordings, we hold out one camera view at a time. The MM-Fit and form
+evaluations do not guarantee separation by person.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXrl@{}}
+\toprule
+Source & Contents & Reps & Used for\\
+\midrule
+Kaggle gym videos~\cite{khorasani2024} & 6 development clips + 1 reference clip, mixed views & 17 & Baseline, iterations 1--4\\
+MM-Fit~\cite{stromback2020} & 64 squat sets from 21 sessions, mostly front-facing & 639 & Iterations 5--7\\
+FIT3D~\cite{fieraru2021} & 8 subjects $\times$ 4 synchronized cameras, barbell squats & 160 & Iterations 5--7\\
+Our recordings & 18 sets: 3 views $\times$ \{good, shallow, forward lean\} $\times$ 2 & 148 & Iteration 8\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Datasets. MM-Fit uses the published session split
+(train 31, validation 9, test 15 sets). FIT3D uses six subjects for training,
+s10 for validation, and s11 for testing, with all four cameras of a subject kept
+together.}
+\label{tab:data}
+\end{center}
+
+\section{Baseline results}
+Our baseline is the knee-angle state machine from the proposal. It tracks the
+more visible leg, starts a rep when the 2D knee angle drops below $150^\circ$,
+counts it when the angle returns above $160^\circ$, and marks depth acceptable
+if the smallest angle is at most $95^\circ$. The midpoint report evaluated it
+and four iterations on six development clips with 17 manually counted reps:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method (midpoint) & Count MAE & Exact clips & Depth-count MAE & Unclear depth\\
+\midrule
+Baseline: 2D knee-angle state machine & 2.17 & 1/6 & 1.50 & 0\\
+1. Exponential smoothing (0.08\,s) & 1.00 & 1/6 & 1.83 & 0\\
+2. Reference-relative 3D depth & 1.00 & 2/6 & 2.33 & 0\\
+3. Temporal validation rules & 1.00 & 2/6 & 2.33 & 0\\
+4. Hybrid: 2D counting + 3D depth & \textbf{0.67} & 2/6 & 2.00 & 2\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Midpoint results on the six development clips (lower MAE is
+better).}
+\end{center}
+
+The baseline overcounted angled clips because noisy angles crossed its
+thresholds repeatedly; in one clip it counted 10 reps instead of four.
+Smoothing halved the error, and the hybrid reached 0.67. We developed the
+hybrid using the same six clips, so this result did not establish how well it
+would work on new data. We evaluated it on the public datasets in iteration~5.
+
+\section{Development iterations since the midpoint}
+\label{sec:iterations}
+Table~\ref{tab:count} and Figure~\ref{fig:cv} summarize iterations 5--7. We
+report two protocols. The \emph{held-out test} split was scored once, after
+the model and all thresholds were frozen on the validation split. Because the
+FIT3D test split is a single person, we also ran \emph{grouped
+cross-validation}: FIT3D leave-one-subject-out (8 folds) and MM-Fit
+leave-one-session-out (21 folds), refitting only the model weights in each fold.
+Every clip is then scored by a model trained without its subject or session.
+These results cover more subjects and sessions than the held-out test splits.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Held-out test: MAE (exact)} & \multicolumn{2}{c}{Grouped CV: MAE (exact)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & MM-Fit, 15 sets & FIT3D s11, 4 cams & MM-Fit, 64 sets & FIT3D, 32 clips\\
+\midrule
+5. Midpoint hybrid (2D angle) & 3.87 (7/15) & 1.50 (2/4) & 6.30 (23\%) & 2.13 (22\%)\\
+6. 3D knee-angle rule & 0.27 (13/15) & 1.25 (2/4) & 0.08 (95\%) & 1.28 (38\%)\\
+7. Learned temporal counter & \textbf{0.00 (15/15)} & \textbf{0.00 (4/4)} & \textbf{0.02 (98\%)} & \textbf{0.31 (78\%)}\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Counting results on public data (MAE in reps per clip).
+Hybrid and rule settings are fixed; the learned model's architecture and
+counter thresholds were chosen on the validation split only.}
+\label{tab:count}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{counting_cv.pdf}
+\captionof{figure}{Grouped cross-validation results for the three counters
+(same data as the right half of Table~\ref{tab:count}).}
+\label{fig:cv}
+\end{center}
+
+\subsection{Iteration 5: a larger, verified evaluation set}
+The midpoint evaluation contained only 17 reps, which we had also used to
+develop the methods. We needed more labeled squats from other people and
+camera angles.
+
+We built one catalog of 529 MM-Fit and FIT3D recordings
+and filtered it to 96 squat clips. Before scoring anything, we checked the
+labels against the pose signal and found that FIT3D's repetition annotations
+are \emph{boundary markers}: six markers bracket five squats. The motion before
+the first marker and after the last is the subject picking up and putting down
+the barbell. The original catalog used the number of markers as the count,
+which would have made every correct prediction look one rep short. We
+corrected all 32 FIT3D counts to markers~$-$~1. For MM-Fit, we derived a start,
+bottom, and end time for each rep from the 3D knee angle and accepted a clip
+only when the number of detected bottoms matched the official set count; 63 of
+64 clips passed. One MM-Fit set (9 bottoms vs.\ 10 reps) and one FIT3D camera
+were listed for manual review, giving 789 timed reps in total.
+
+With unchanged settings, the midpoint hybrid had an
+MAE of 6.30 on MM-Fit and 2.13 on FIT3D under grouped
+cross-validation, with only 23\% and 22\% of clips exact. It undercounted 49 of
+the 64 MM-Fit sets and counted \emph{zero} reps on 37 of the 96 clips. On the
+held-out test sets, its worst errors were six MM-Fit sets of 10 reps each, all
+counted as 0. The cause is geometric: from the front, the knee
+bends toward the camera, so the \emph{2D} knee angle stays near $180^\circ$ and
+never crosses the $150^\circ$ threshold. Our six development clips had too few
+front-facing views to reveal this problem.
+
+\subsection{Iteration 6: counting from the 3D knee angle}
+The front-view errors suggested using MediaPipe's 3D world landmarks to
+estimate the knee angle without losing the depth component in the 2D
+projection.
+
+We replaced the 2D angle with the 3D knee angle in a
+threshold rule: a rep starts below $120^\circ$, ends above $140^\circ$, and
+must stay down for at least 0.3\,s.
+
+On MM-Fit, MAE fell from 6.30 to
+0.08 and exact clips rose from 23\% to 95\%. It helped much less on FIT3D
+(2.13 to 1.28 MAE, 38\% exact). There the rule overcounted 11 clips and
+undercounted 9: the barbell pickup and set-down bend the knees enough to
+cross the thresholds, and the views of some cameras make the 3D angle noisy.
+
+\subsection{Iteration 7: a learned temporal counter}
+To distinguish squats from barbell handling, we tried a model that uses
+whole-body movement over time. We also wanted to share the counter between
+offline evaluation and the webcam demo and account for missing pose frames.
+
+We trained the window model described in Section~\ref{sec:pipeline} to
+predict $p(\mathrm{down})$ for each frame. Frame labels come from the rep
+timing of iteration 5: a frame is positive inside a labeled rep when the
+normalized 3D depth is at least 0.5. Barbell pickups are labeled negative. We
+augmented training clips with left--right mirroring, 0.8$\times$ and
+1.25$\times$ time stretching, and short simulated pose dropouts. We searched
+two window lengths (1 and 1.5\,s), two network sizes, and 36 combinations of
+counter thresholds using \emph{validation} clips only. We then froze the
+selection (1\,s window, 64--32 units, enter 0.7, exit 0.2, 0.15\,s minimum)
+and scored the test split once. The offline evaluation and the webcam demo run
+the same counter class, so the scores measure the live code path.
+
+On the held-out tests, the counter was exact on all 15 MM-Fit
+sets and all 4 FIT3D cameras. Matched against the 170 timed test reps, it had
+no false or missed detections. Under grouped cross-validation (Figure~\ref{fig:cv}),
+it reached MAE 0.02 on MM-Fit (63/64 exact) and 0.31 on FIT3D (25/32 exact),
+versus 1.28 for the 3D rule. The remaining FIT3D errors come from two
+subjects: s07 is undercounted by 1--2 reps on three cameras, and s09 is
+overcounted on two. We measured responsiveness on MM-Fit test reps: the count
+appears a median 0.066\,s (90th percentile 0.10\,s) after the rep leaves the
+lower half of the squat. To test
+robustness, we inserted four random 0.2--0.8\,s pose dropouts into every test
+clip (five seeds). MAE rose to 0.27 on MM-Fit and 0.40 on FIT3D, because a dropout
+at the bottom of a rep can erase it.
+
+The MM-Fit frame labels were derived from the same 3D knee angle used as a
+model input, so the per-rep timing scores measure consistency with those
+labels. Only the set counts are independent, which is why we use count MAE
+as the main result. Some MM-Fit sessions also share a person, and the catalog
+has no person IDs, so session folds may overestimate performance on new people.
+
+\subsection{Iteration 8: per-rep form classification}
+\label{sec:form}
+The learned counter improved counting on the public datasets, but it did not
+provide form feedback. The midpoint's depth feedback required calibration
+with a reference squat that did not transfer well between people and views.
+
+The public datasets we used have no form labels, so we recorded our
+own: 18 bodyweight sets of about eight reps, one instruction per set (good,
+shallow, or forward lean), from side, front, and oblique views, two sets
+each. An offline segmenter found 148 reps (50 good, 50 shallow, 48 forward
+lean). We did not record knee cave, so the classifier has three classes. For
+each rep we compute the 14 features of Section~\ref{sec:pipeline} from 3D landmarks. Each rep
+is measured against the same person's standing posture in that window, so no
+reference squat is needed. We compared three models:
+\begin{itemize}
+\item \textbf{D1, fixed rule (no training):} shallow if the bottom knee angle
+exceeds $110^\circ$; forward lean if the torso is more than $50^\circ$ from
+vertical. We set these thresholds before looking at the recordings.
+\item \textbf{Logistic regression} and \textbf{random forest} (300 trees),
+both class-balanced, trained for good vs.\ bad (D2) and for the fault type (D3).
+\end{itemize}
+We evaluated with \emph{leave-one-view-out}: train on two camera angles, test
+on the third, to test performance at a camera angle absent from training.
+We also report leave-one-video-out, which keeps the same people and views in
+training.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Good vs.\ bad (D2)} & \multicolumn{3}{c}{Fault type (D3)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+Protocol & Model & Bal.\ acc. & Macro F1 & Bal.\ acc. & Recall shallow & Recall lean\\
+\midrule
+none & D1 fixed rule & 0.67 & 0.57 & 0.55 & 0.08 & 0.60\\
+leave-one-view-out & logistic reg. & 0.92 & 0.90 & 0.85 & 0.98 & 0.58\\
+leave-one-view-out & random forest & \textbf{0.95} & \textbf{0.95} & \textbf{0.94} & 0.98 & \textbf{0.85}\\
+leave-one-video-out & logistic reg. & 0.94 & 0.93 & 0.91 & 0.98 & 0.79\\
+leave-one-video-out & random forest & 0.95 & 0.95 & 0.94 & 0.98 & 0.88\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Per-rep form classification on our 148 recorded reps. The
+rule needs no training, so it is scored once on all reps.}
+\label{tab:form}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{form_confusion.pdf}
+\captionof{figure}{Fault-type confusion matrices. The fixed rule calls almost
+every shallow rep good; the forest trained on two views separates all three
+classes on the unseen view.}
+\label{fig:form}
+\end{center}
+
+The fixed rule detected only 8\% of shallow reps (Figure~\ref{fig:form}).
+The measured knee angles suggest that the depth threshold was too high:
+MediaPipe's 3D knee angle at the bottom of our \emph{shallow} reps had a
+median of $90^\circ$, well inside the rule's ``deep enough'' range, while good
+reps had a median of $53^\circ$. The learned models detected shallow reps
+more accurately using these measured features. With an unseen camera view,
+the random forest reached 0.94 balanced accuracy for fault
+type, with per-view accuracy between 0.92 (front) and 0.96 (side). Logistic
+regression detected depth equally well but confused forward lean with good
+(lean recall 0.58), which suggests that lean depends on interactions between
+features. The forest's most important features were the maximum torso incline,
+the hip angle at the bottom, and the torso incline at the bottom.
+
+Running the live counter on the same videos showed that some reps never
+reach the form classifier. The counter produced 51 counts for
+the 50 good reps and 47 for 48 forward-lean reps, but only \emph{36 counts for
+the 50 shallow reps}: all 17 from the front, but 10 of 16 oblique and 9 of 17 side-view
+shallow reps. Iteration~7 trained the counter to recognize the lower half of a
+full squat, so a rep that never gets low may not be counted, and then never
+receives ``Go deeper'' feedback. Section~\ref{sec:future} describes how we
+would address this.
+
+\section{Timeline, milestones, and member duties}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}X@{}}
+\toprule
+Date & Milestone\\
+\midrule
+Oct.\ 9 & Proposal: 2D knee-angle baseline and first iteration\\
+Nov.\ 6--7 & Baseline in the shared repository; reference phase-matching prototype; other exercises explored\\
+Nov.\ 20--22 & Evaluation framework, five-method comparison, midpoint report\\
+Nov.\ 24--Dec.\ 6 & Public squat catalog and label verification; 3D rule; learned temporal counter; grouped cross-validation; webcam demo\\
+Dec.\ 6 & Demo Day presentation\\
+Dec.\ 10 & Form recordings and classifier; demo integration; final report and repository documentation\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Phase & Kevin & Ellis\\
+\midrule
+Before the midpoint (through Nov.\ 22) & 70\% & 30\%\\
+After the midpoint (Nov.\ 23--Dec.\ 10) & 40\% & 60\%\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Approximate share of the work by each member.}
+\end{center}
+
+Following our proposal, Ellis led pose-estimation integration and video
+processing, and Kevin led squat-state tracking, evaluation, and feedback.
+Kevin did most of the work before the midpoint and Ellis most of the work
+after it. Both members reviewed labels, integrated components, interpreted
+results, and presented at Demo Day. After the hybrid failed on public data,
+we focused on evaluating and training a learned counter instead of pursuing
+multi-reference depth calibration. We replaced reference-based depth with
+the trained form classifier. We did not complete the planned
+partial-rep and no-squat test clips or an end-to-end webcam latency
+measurement.
+
+\section{Future work}
+\label{sec:future}
+\begin{itemize}
+\item \textbf{Shallow-rep detection.} Add a separate ``attempt''
+state that triggers on a smaller knee bend, so shallow reps are counted and
+receive ``Go deeper'' feedback. Evaluate the counter and
+classifier together on each recorded set.
+\item \textbf{Additional form recordings.} Our faults were acted by a
+small group and may be more extreme than errors during ordinary exercise.
+Record more people, include knee cave and naturally occurring faults, and
+hold out whole people as well as camera views.
+\item \textbf{Live evaluation.} Run scored webcam sessions with deliberate
+exits from the frame, report displayed vs.\ manual counts, and measure
+end-to-end latency including camera capture and display.
+\item \textbf{Robustness to dropouts.} Fill short gaps in the pose stream so
+that a brief occlusion at the bottom of a rep does not erase it.
+\item \textbf{Re-extract the pose data with the official model.} Our
+post-midpoint pose data came from a copy of the Lite model obtained through an
+npm package (same file size as Google's release). Re-running with the official
+download would confirm the numbers.
+\item \textbf{Other exercises and pose models.} Extend the counter and form
+classifier to push-ups and lunges, and compare MediaPipe with MoveNet under
+identical conditions, as the proposal planned.
+\end{itemize}
+
+\section{Lessons learned}
+\begin{itemize}
+\item Our best midpoint method had a low counting error on six clips but
+failed on front-facing video, which was poorly represented in that set.
+The larger evaluation exposed a camera-angle problem we had missed.
+\item Checking FIT3D's boundary annotations against the pose signal caught
+an off-by-one error in every clip count. Without that correction, a correct
+prediction would have been scored as one rep short.
+\item Switching from the 2D to the 3D knee angle accounted for most of the
+MM-Fit improvement. Comparing the 3D rule with the learned model let us
+measure the additional gain from learning, particularly on FIT3D.
+\item The fixed $110^\circ$ depth threshold missed 92\% of shallow reps.
+Thresholds for MediaPipe's estimated angles need to be checked against
+labeled recordings; the trained classifiers performed better on our data.
+\item The counter was exact on all four cameras of the held-out FIT3D
+subject, but only 78\% of clips under leave-one-subject-out evaluation.
+Testing across subjects revealed errors absent from the single-subject test.
+\item Evaluating the counter and form classifier separately missed a
+problem in the demo: shallow reps that the counter misses never receive
+form feedback.
+\item Sharing one counter class between offline evaluation and the demo
+let us test the counting logic used live. NumPy-only counter inference also
+avoided a deep-learning framework dependency in the demo.
+\end{itemize}
+
+\section*{Reproducibility, credits, and use of AI tools}
+The repository README lists the commands for each experiment, and
+\texttt{make check} runs 74 automated tests. Learned-counter results are in
+\texttt{data/results/temporal\_model/}, form results in
+\texttt{data/results/form/}, and the figures in this report are rebuilt by
+\texttt{scripts/report/final\_figures.py}. The MM-Fit and FIT3D
+datasets, our form recordings, and the trained model weights are not in the
+repository; the README explains where to obtain or how to regenerate them. We use MediaPipe Pose~\cite{mediapipe,bazarevsky2020},
+scikit-learn~\cite{pedregosa2011}, the MM-Fit~\cite{stromback2020} and
+FIT3D~\cite{fieraru2021} datasets, and the Kaggle gym video
+dataset~\cite{khorasani2024}, each under its own terms.
+\textbf{AI use.} We used AI assistants to brainstorm ideas, get coding and
+debugging help, and discuss project decisions.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\IfFileExists{references.bib}{\bibliography{references}}{\bibliography{docs/report/references}}
+\endgroup
+\end{document}

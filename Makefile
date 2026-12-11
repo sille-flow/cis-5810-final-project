@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: check evaluate figures report demo demo-form form-features form-train
+.PHONY: check evaluate figures report final-figures final-report demo demo-form form-features form-train
 
 check:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -13,6 +13,13 @@ figures: evaluate
 
 report: figures
 	$(PYTHON) scripts/report/build_midpoint_report.py
+
+final-figures:
+	$(PYTHON) scripts/report/final_figures.py
+
+final-report: final-figures
+	cd docs/report && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build final.tex
+	cp docs/report/build/final.pdf docs/report/Group_53_Final_Report.pdf
 
 demo:
 	$(PYTHON) scripts/demo/demo_squat.py --reference data/results/post_midpoint/reference.json
