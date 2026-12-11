@@ -474,9 +474,12 @@ The repository README lists the commands for each experiment, and
 \texttt{make check} runs 74 automated tests. Learned-counter results are in
 \texttt{data/results/temporal\_model/}, form results in
 \texttt{data/results/form/}, and the figures in this report are rebuilt by
-\texttt{scripts/report/final\_figures.py}. The MM-Fit and FIT3D
-datasets, our form recordings, and the trained model weights are not in the
-repository; the README explains where to obtain or how to regenerate them. We use MediaPipe Pose~\cite{mediapipe,bazarevsky2020},
+\texttt{scripts/report/final\_figures.py}. From MM-Fit we took only
+the data the project needs: the 64 squat sets and their labels. FIT3D is
+copyrighted and licensed only to registered users, so we do not publish any of
+its data; this report shows only aggregate results on it. Neither dataset, nor
+our form recordings or the trained model weights, is in the repository; the
+README explains where to obtain or how to regenerate them. We use MediaPipe Pose~\cite{mediapipe,bazarevsky2020},
 scikit-learn~\cite{pedregosa2011}, the MM-Fit~\cite{stromback2020} and
 FIT3D~\cite{fieraru2021} datasets, and the Kaggle gym video
 dataset~\cite{khorasani2024}, each under its own terms.

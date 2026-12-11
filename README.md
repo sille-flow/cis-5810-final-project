@@ -20,18 +20,33 @@ reps, and a per-rep classifier labels each one *good*, *shallow*
 | Midpoint report | [docs/report/midpoint.pdf](docs/report/midpoint.pdf), source [docs/report/midpoint.tex](docs/report/midpoint.tex) |
 | Project code | this repository (`src/`, `scripts/`, `tests/`) |
 
+### Datasets
+
+- **MM-Fit** ([site](https://mmfit.github.io/); Strömbäck et al., 2020). We
+  took only the MM-Fit data this project needs: the 64 squat sets from 21
+  sessions, cut from the session videos with
+  `scripts/data/extract_mmfit_clips.py`, and their set-level labels. Other
+  exercises and the wearable-sensor streams are not used. The clips are not
+  committed because of their size.
+- **FIT3D** ([site](https://fit3d.imar.ro/fit3d); Fieraru et al., CVPR 2021).
+  FIT3D is copyrighted and licensed only to registered users, so none of its
+  data is published in this repository. To reproduce the FIT3D results,
+  register on the FIT3D website and place the data under
+  `data/datasets/fit3d_train/`.
+- **Gym Members Exercise Dataset** ([Kaggle](https://www.kaggle.com/dsv/9559728);
+  Khorasani, 2024). The 29 squat clips used for the midpoint are in
+  `data/videos/squat/`.
+
 ### Files not in this repository
 
 These files are not committed, because of size, third-party licensing, or because they are not needed to rerun the experiments.
 
 | Data | Where to get it | Local path |
 | --- | --- | --- |
-| MM-Fit squat sets | [MM-Fit](https://mmfit.github.io/) (Strömbäck et al., 2020) | `data/datasets/` |
-| FIT3D squats | [FIT3D](https://fit3d.imar.ro/fit3d) (registration required) | `data/datasets/` |
-| Kaggle gym clips (midpoint) | [Gym Members Exercise Dataset](https://www.kaggle.com/dsv/9559728) | `data/videos/squat/` |
+| MM-Fit squat sets | [MM-Fit](https://mmfit.github.io/); only the squat sets are used (see Datasets) | `data/datasets/mmfit_rgb_sets/` |
+| FIT3D squats | Not redistributed (copyrighted); register at [FIT3D](https://fit3d.imar.ro/fit3d) | `data/datasets/fit3d_train/` |
 | Our form recordings (18 videos) | Not included. The per-rep features extracted from them are in [data/results/form/rep_features.csv](data/results/form/rep_features.csv), which `scripts/form/train_form.py` trains from; the videos are only needed to re-extract features. | `data/form/<view>/<label>/` |
 | Trained counter and form-classifier weights | Not included. `make form-train` rebuilds the form classifier from the committed features (it also rewrites `data/results/form/`, and a different scikit-learn version can shift the forest's scores slightly). The counter needs the MM-Fit and FIT3D videos and `scripts/temporal/train_temporal.py`; see [docs/temporal_model.md](docs/temporal_model.md). | `models/` |
-| MediaPipe pose model | [pose_landmarker_lite.task](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task) (also downloaded automatically, see below) | `data/models/` |
 
 Pose caches and other derived files can be regenerated with the commands below.
 

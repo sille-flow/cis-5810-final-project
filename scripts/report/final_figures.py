@@ -90,7 +90,7 @@ def counting_figure(path: Path) -> None:
     fig.text(0.5, -0.02, "Grouped cross-validation: every clip is scored once by a model that never "
              "saw its subject (FIT3D) or session (MM-Fit).", ha="center", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, 0.02, 1, 0.92))
-    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path, bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -122,7 +122,7 @@ def confusion_figure(path: Path) -> None:
     fig.text(0.5, -0.01, "Cells show rep counts (148 reps, 18 videos); shading is the row share.",
              ha="center", fontsize=7, color=INK2)
     fig.tight_layout()
-    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path, bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
 
 
