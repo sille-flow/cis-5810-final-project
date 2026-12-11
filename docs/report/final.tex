@@ -122,6 +122,20 @@ duration, and tracking coverage. A random forest maps these to \emph{good},
 \emph{shallow}, or \emph{forward lean}, and the overlay shows the matching cue
 (Figure~\ref{fig:demo}).
 
+\textbf{Why this design.} Learned repetition counters such as
+RepNet~\cite{dwibedi2020} and TransRAC~\cite{hu2022} count repetitions directly
+from video frames. They work for any repeated action, but they require a deep
+video model and say nothing about individual joints, which form feedback needs.
+Pose-based fitness systems such as Pose Trainer~\cite{chen2020posetrainer} and
+AIFit~\cite{fieraru2021} instead work from body keypoints, so their outputs can
+be explained in terms such as ``knee angle at the bottom'', and their models stay
+small. We took the pose-based route because our goal includes form feedback,
+our labeled data is limited, and the system must run in real time on a laptop
+CPU. We chose MediaPipe's BlazePose~\cite{bazarevsky2020} over bottom-up
+multi-person detectors such as OpenPose~\cite{cao2021} because it is designed for
+single-person, on-device fitness tracking and also outputs 3D world landmarks.
+Iteration~6 shows that those 3D landmarks are essential for front-facing views.
+
 \begin{center}
 \includegraphics[width=0.86\linewidth]{demo_frames.jpg}
 \captionof{figure}{Frames from a recorded live session. Top left: at the bottom
@@ -186,7 +200,7 @@ Smoothing halved the error, and the hybrid reached 0.67. We developed the
 hybrid using the same six clips, so this result did not establish how well it
 would work on new data. We evaluated it on the public datasets in iteration~5.
 
-\section{Development iterations since the midpoint}
+\section{Iteration results since the midpoint report}
 \label{sec:iterations}
 Table~\ref{tab:count} and Figure~\ref{fig:cv} summarize iterations 5--7. We
 report two protocols. The \emph{held-out test} split was scored once, after

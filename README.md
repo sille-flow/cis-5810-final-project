@@ -19,6 +19,7 @@ reps, and a per-rep classifier labels each one *good*, *shallow*
 | Demo Day slides | [Google Slides](https://docs.google.com/presentation/d/1bv0QXG1OhpeZ_fH7l_ogusWZWVHkz4ooHE0AFLwl1w8/edit?usp=sharing) |
 | Midpoint report | [docs/report/midpoint.pdf](docs/report/midpoint.pdf), source [docs/report/midpoint.tex](docs/report/midpoint.tex) |
 | Project code | this repository (`src/`, `scripts/`, `tests/`) |
+| Full repository, including large files (videos, pose caches, results) | [github.com/sille-flow/cis-5810-final-project](https://github.com/sille-flow/cis-5810-final-project). The Gradescope upload leaves out `data/videos/`, `data/cache/`, `data/review/` and `data/reports/` because of size; they are in the repository at this link. |
 
 ### Datasets
 
