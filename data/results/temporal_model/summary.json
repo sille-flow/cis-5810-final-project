@@ -1,0 +1,65 @@
+{
+  "selected": {
+    "window": 30,
+    "hidden": [
+      64,
+      32
+    ],
+    "hi": 0.7,
+    "lo": 0.2,
+    "min_down_s": 0.15,
+    "val_mae_macro": 0.0556,
+    "val_mae_fit3d": 0.0,
+    "val_mae_mmfit": 0.1111
+  },
+  "counter_params": {
+    "hi": 0.7,
+    "lo": 0.2,
+    "min_down_s": 0.15
+  },
+  "by_dataset_split": {
+    "fit3d/test": {
+      "clips": 4,
+      "count_mae": 0.0,
+      "exact": 1.0,
+      "within_one": 1.0
+    },
+    "fit3d/train": {
+      "clips": 24,
+      "count_mae": 0.0,
+      "exact": 1.0,
+      "within_one": 1.0
+    },
+    "fit3d/val": {
+      "clips": 4,
+      "count_mae": 0.0,
+      "exact": 1.0,
+      "within_one": 1.0
+    },
+    "mmfit/test": {
+      "clips": 15,
+      "count_mae": 0.0,
+      "exact": 1.0,
+      "within_one": 1.0
+    },
+    "mmfit/test_seen": {
+      "clips": 9,
+      "count_mae": 0.0,
+      "exact": 1.0,
+      "within_one": 1.0
+    },
+    "mmfit/train": {
+      "clips": 31,
+      "count_mae": 0.0,
+      "exact": 1.0,
+      "within_one": 1.0
+    },
+    "mmfit/val": {
+      "clips": 9,
+      "count_mae": 0.1111,
+      "exact": 0.8889,
+      "within_one": 1.0
+    }
+  },
+  "note": "Model and thresholds chosen on val only; test reported once with frozen weights. Train-split rows are fit data, not generalization."
+}

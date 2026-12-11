@@ -1,0 +1,41 @@
+{
+  "mmfit": {
+    "folds": 21,
+    "clips": 64,
+    "temporal": {
+      "count_mae": 0.016,
+      "exact": 0.984,
+      "worst_fold_mae": 0.333
+    },
+    "rule_3d": {
+      "count_mae": 0.078,
+      "exact": 0.953,
+      "worst_fold_mae": 1.333
+    },
+    "hybrid": {
+      "count_mae": 6.297,
+      "exact": 0.234,
+      "worst_fold_mae": 10.0
+    }
+  },
+  "fit3d": {
+    "folds": 8,
+    "clips": 32,
+    "temporal": {
+      "count_mae": 0.312,
+      "exact": 0.781,
+      "worst_fold_mae": 1.25
+    },
+    "rule_3d": {
+      "count_mae": 1.281,
+      "exact": 0.375,
+      "worst_fold_mae": 3.25
+    },
+    "hybrid": {
+      "count_mae": 2.125,
+      "exact": 0.219,
+      "worst_fold_mae": 3.0
+    }
+  },
+  "protocol": "Grouped cross-validation for the temporal model vs the fixed baselines. FIT3D=subject folds, MM-Fit=session folds; frozen architecture/thresholds."
+}
