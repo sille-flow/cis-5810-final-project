@@ -1,0 +1,1 @@
+"""Learned temporal squat counter."""

@@ -3,6 +3,11 @@
 --method temporal_model runs the learned counter (models/temporal_squat_mlp.npz)
 on the live MediaPipe stream. --compare also runs the hybrid in parallel and
 shows both counts, so the hard-coded counter stays available as a reference.
+
+With temporal_model, every counted rep is also classified for form by the
+per-rep classifier (models/form_logreg.npz, trained by
+scripts/form/train_form.py), and the overlay shows the verdict, e.g.
+"Go deeper". Use --no-form to turn this off.
 """
 
 import argparse
@@ -20,6 +25,46 @@ from src.pose.cache import image_knee_angle
 from src.evaluation.clip_counts import validate_config
 
 
+class FormJudge:
+    """Keeps the last few seconds of world landmarks and classifies each counted rep."""
+
+    def __init__(self, model_path=None, history_s=4.0):
+        from src.form.model import DEFAULT_FORM_MODEL, FormClassifier
+        self.clf = FormClassifier(model_path or DEFAULT_FORM_MODEL)
+        self.history_s = history_s
+        self.times, self.world = [], []
+        self.verdicts = []  # one dict per counted rep
+
+    def push(self, t, world):
+        self.times.append(t)
+        self.world.append(np.full((33, 4), np.nan) if world is None else world)
+        while self.times and self.times[0] < t - self.history_s:
+            self.times.pop(0); self.world.pop(0)
+
+    def judge(self, event):
+        """event: TemporalEvent (start_s, end_s). Returns the verdict dict."""
+        from src.form.features import frame_signals, rep_features
+        t = np.asarray(self.times)
+        w = np.asarray(self.world)
+        m = (t >= event.start_s - 0.3) & (t <= event.end_s)
+        bottom = (event.start_s + event.end_s) / 2
+        if m.any():
+            knee = frame_signals(w[m])["knee"]
+            if np.isfinite(knee).any():
+                bottom = float(t[m][int(np.nanargmin(knee))])
+        x = rep_features(t, w, bottom)
+        label, prob, text = self.clf.predict(x)
+        v = dict(rep=len(self.verdicts) + 1, bottom_s=round(bottom, 3), label=label,
+                 probability=round(prob, 3), feedback=text)
+        self.verdicts.append(v)
+        return v
+
+    @property
+    def tally(self):
+        good = sum(v["label"] == "good" for v in self.verdicts)
+        return good, len(self.verdicts) - good
+
+
 def landmark_arrays(result):
     """MediaPipe result -> ((33,4) image, (33,4) world) arrays or (None, None)."""
     if not result.pose_landmarks:
@@ -33,12 +78,12 @@ def landmark_arrays(result):
     return img, wld
 
 
-def draw_temporal_panel(frame, counter, hybrid=None):
+def draw_temporal_panel(frame, counter, hybrid=None, form=None):
     import cv2
 
     h, w = frame.shape[:2]
     overlay = frame.copy()
-    cv2.rectangle(overlay, (0, 0), (min(w, 520), 120), (0, 0, 0), -1)
+    cv2.rectangle(overlay, (0, 0), (min(w, 520), 175 if form is not None else 120), (0, 0, 0), -1)
     cv2.addWeighted(overlay, 0.55, frame, 0.45, 0, frame)
     lost = counter.status.startswith("Tracking lost") or counter.status.startswith("Stand in view")
     color = (0, 0, 255) if lost else (0, 200, 0)
@@ -56,6 +101,18 @@ def draw_temporal_panel(frame, counter, hybrid=None):
     if hybrid is not None:
         cv2.putText(frame, f"Rule-based: {len(hybrid.events)}", (270, 40),
                     cv2.FONT_HERSHEY_SIMPLEX, 1.1, (170, 170, 170), 2)
+    if form is not None:
+        good, bad = form.tally
+        if form.verdicts:
+            v = form.verdicts[-1]
+            ok = v["label"] == "good"
+            text = f"Rep {v['rep']}: {v['feedback']} ({v['probability']:.0%})"
+        else:
+            ok, text = True, "Form: waiting for first rep"
+        cv2.putText(frame, text, (15, 135), cv2.FONT_HERSHEY_SIMPLEX, 0.8,
+                    (0, 220, 0) if ok else (0, 0, 255), 2)
+        cv2.putText(frame, f"Good form: {good}   Needs work: {bad}", (15, 163),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1)
 
 
 def main():
@@ -88,6 +145,10 @@ def main():
         help="Replay --source without opening a window or camera",
     )
     p.add_argument("--save-json", type=Path, help="Save completed events and counts")
+    p.add_argument("--no-form", action="store_true",
+                   help="temporal_model only: do not run the per-rep form classifier")
+    p.add_argument("--form-model", type=Path,
+                   help="Form classifier .npz (default models/form_logreg.npz)")
     p.add_argument(
         "--record",
         type=Path,
@@ -111,6 +172,13 @@ def main():
 
         temporal = TemporalSquatCounter()
         tracker = HybridSquatTracker(config, reference)  # comparison only
+    form = None
+    if temporal is not None and not args.no_form:
+        try:
+            form = FormJudge(args.form_model)
+        except FileNotFoundError:
+            print("Form model not found; run scripts/form/train_form.py first. Counting only.",
+                  file=sys.stderr)
     else:
         tracker = (
             HybridSquatTracker(config, reference)
@@ -153,7 +221,14 @@ def main():
                 angle = image_knee_angle(landmarks)
                 if temporal is not None:
                     image_arr, world_arr = landmark_arrays(result)
-                    temporal.update(ms / 1000, image_arr, world_arr)
+                    rep_event = temporal.update(ms / 1000, image_arr, world_arr)
+                    if form is not None:
+                        form.push(ms / 1000, world_arr)
+                        if rep_event is not None:
+                            v = form.judge(rep_event)
+                            if args.headless:
+                                print(f"rep {v['rep']}: {v['label']} ({v['probability']:.2f}) - {v['feedback']}",
+                                      flush=True)
                     if args.compare:
                         tracker.update(ms / 1000, angle, features)
                     event = None
@@ -172,7 +247,7 @@ def main():
                 if temporal is not None and args.record:
                     if landmarks is not None:
                         draw_skeleton(frame, landmarks)
-                    draw_temporal_panel(frame, temporal, tracker if args.compare else None)
+                    draw_temporal_panel(frame, temporal, tracker if args.compare else None, form)
                     if writer is None:
                         args.record.parent.mkdir(parents=True, exist_ok=True)
                         rec_fps = fps if args.source else 30
@@ -187,7 +262,7 @@ def main():
                     draw_skeleton(frame, landmarks)
                 if temporal is not None:
                     if not args.record:
-                        draw_temporal_panel(frame, temporal, tracker if args.compare else None)
+                        draw_temporal_panel(frame, temporal, tracker if args.compare else None, form)
                     scale = min(960 / frame.shape[1], 720 / frame.shape[0])
                     cv2.imshow("Squat experiment", cv2.resize(frame, None, fx=scale, fy=scale))
                     if cv2.waitKey(1) & 255 == ord("q"):
@@ -247,6 +322,7 @@ def main():
             attempts=temporal.count,
             events=[asdict(e) for e in temporal.events],
             hybrid_attempts=len(tracker.events) if args.compare else None,
+            form=None if form is None else form.verdicts,
         )
         if args.save_json:
             args.save_json.parent.mkdir(parents=True, exist_ok=True)
