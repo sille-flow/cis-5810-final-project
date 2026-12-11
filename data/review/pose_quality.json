@@ -1,0 +1,794 @@
+[
+  {
+    "video": "data/videos/squat/squat_1.MOV",
+    "cache": "data/cache/poses/6d0be8a943e02c1841b47db2f2e41f79f6fc859dc11bf642e308c7f52c0446b2.npz",
+    "frames": 587,
+    "duration_s": 19.55,
+    "usable_2d_fraction": 0.6814310051107325,
+    "usable_depth_fraction": 0.6132879045996593,
+    "per_feature_valid_fraction": [
+      0.717206132879046,
+      0.6132879045996593,
+      0.9880749574105622,
+      0.9880749574105622,
+      0.9880749574105622,
+      0.6132879045996593,
+      0.9880749574105622
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "5cbc002fc514b97bcb56d8c8b2ae19deced00f3b0d3a3cfaeeecef4191ad8f00",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.974468085106384,
+      "timestamp_fallback_frames": 0,
+      "frames": 587,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_2.MOV",
+    "cache": "data/cache/poses/872edceddefece0a55e4bafde5876b87f39210156eda61fe10a315d15b2e2ca4.npz",
+    "frames": 430,
+    "duration_s": 14.313333333333334,
+    "usable_2d_fraction": 0.9418604651162791,
+    "usable_depth_fraction": 0.9372093023255814,
+    "per_feature_valid_fraction": [
+      0.9488372093023256,
+      0.9372093023255814,
+      0.9488372093023256,
+      0.9418604651162791,
+      0.9488372093023256,
+      0.9372093023255814,
+      0.9418604651162791
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "c4aabb19481ea2387901bcaf741cbdd0c6ae2023e23fdc135eddd34eab992e28",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.972118959107807,
+      "timestamp_fallback_frames": 0,
+      "frames": 430,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_3.MOV",
+    "cache": "data/cache/poses/3e3fcc9aa4587a43cd06a78dd6dcd8613fbe5f9d8f0b9c347edf0f1473a7c804.npz",
+    "frames": 639,
+    "duration_s": 21.285,
+    "usable_2d_fraction": 0.5790297339593115,
+    "usable_depth_fraction": 0.2644757433489828,
+    "per_feature_valid_fraction": [
+      0.2644757433489828,
+      0.9608763693270735,
+      0.9342723004694836,
+      1.0,
+      1.0,
+      0.2644757433489828,
+      0.9342723004694836
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "08008612299ce62b68af3c84610768fcb8fe707adf1217b163f1f4b92ba3a933",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.97420060980377,
+      "timestamp_fallback_frames": 0,
+      "frames": 639,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_4.MOV",
+    "cache": "data/cache/poses/89c4edf13ebe93580d42199184ac3140f03bd971f5a53e79dd0fba5f38cb57f9.npz",
+    "frames": 600,
+    "duration_s": 19.985000000000003,
+    "usable_2d_fraction": 0.985,
+    "usable_depth_fraction": 0.9516666666666667,
+    "per_feature_valid_fraction": [
+      1.0,
+      0.9516666666666667,
+      1.0,
+      0.9966666666666667,
+      1.0,
+      0.9516666666666667,
+      0.9966666666666667
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "5275ffa215be01d33084ad25543e99496d3ade733b6f4d45ecd907bb42b01a49",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.972525185246855,
+      "timestamp_fallback_frames": 0,
+      "frames": 600,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_5.MOV",
+    "cache": "data/cache/poses/757941379121fd5c35eb2b7acf47d612f500cbb6fe9c31eb5acaed0bbf528bb9.npz",
+    "frames": 656,
+    "duration_s": 21.853333333333335,
+    "usable_2d_fraction": 0.9710365853658537,
+    "usable_depth_fraction": 1.0,
+    "per_feature_valid_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "96aa295a1f87d255bf96616a459a26568bca210d1713902d819bccf1dc0ac728",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.97258604934511,
+      "timestamp_fallback_frames": 0,
+      "frames": 656,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_6.MOV",
+    "cache": "data/cache/poses/44f5bdae7accc267a22fc64a9b43516301daf9449fc4bac8b66b36c78b41663e.npz",
+    "frames": 664,
+    "duration_s": 22.12,
+    "usable_2d_fraction": 0.8448795180722891,
+    "usable_depth_fraction": 0.8524096385542169,
+    "per_feature_valid_fraction": [
+      0.8539156626506024,
+      0.8524096385542169,
+      1.0,
+      1.0,
+      1.0,
+      0.8524096385542169,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "1a47282e31e4308b7125653e5c24624e911326e14b45d2858046f4a5192b5527",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.972916039723142,
+      "timestamp_fallback_frames": 0,
+      "frames": 664,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_7.mp4",
+    "cache": "data/cache/poses/f6aa5cc492f53e3c6f561013b4fd04efd15111a763b637cc578cc059a576d9e8.npz",
+    "frames": 58,
+    "duration_s": 2.2800000000000002,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.9655172413793104,
+    "per_feature_valid_fraction": [
+      1.0,
+      0.9655172413793104,
+      1.0,
+      1.0,
+      1.0,
+      0.9655172413793104,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "23ac1244ed06965962a57bdd4f4e8726c373555de35dc68a42827b61ca3ebf1f",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 25.0,
+      "timestamp_fallback_frames": 0,
+      "frames": 58,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_8.mp4",
+    "cache": "data/cache/poses/1ba6d8a95e974632aecda27e124f70e4b6b59834f6a1ceebd2039bbfde903771.npz",
+    "frames": 101,
+    "duration_s": 4.170833333333333,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 1.0,
+    "per_feature_valid_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "36c8988e3f9c14e729fce4d22a5868443a0e147bad160aacefa3cfd1f6560f66",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 101,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_9.mp4",
+    "cache": "data/cache/poses/bbabe517460d2d50df385044a8984a6deffdcd51fbe771a2bcb071edee1dc3c2.npz",
+    "frames": 72,
+    "duration_s": 2.9612916666666664,
+    "usable_2d_fraction": 0.6805555555555556,
+    "usable_depth_fraction": 0.0,
+    "per_feature_valid_fraction": [
+      0.7777777777777778,
+      0.0,
+      0.7777777777777778,
+      0.0,
+      0.7777777777777778,
+      0.0,
+      0.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "295a257f32238b6eb3e616f50385f5804a38fc1e8e64185f8e682d3efdddbfff",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 72,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_10.mp4",
+    "cache": "data/cache/poses/09db03e3b428969be56c8686d01af85ad48f3436ec6d9c99ab9ef4adf8317b34.npz",
+    "frames": 175,
+    "duration_s": 7.25725,
+    "usable_2d_fraction": 0.9428571428571428,
+    "usable_depth_fraction": 0.0,
+    "per_feature_valid_fraction": [
+      0.9542857142857143,
+      0.0,
+      0.9542857142857143,
+      0.0,
+      0.9542857142857143,
+      0.2342857142857143,
+      0.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "31f0d0603a104aeb85d838f034e00b50a7cf4bace00e3a3d8e1863a3e88d6850",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 175,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_11.mp4",
+    "cache": "data/cache/poses/21c6b428d4af5db5963de65192a7a0239ca2402194bcc089abf64eb25629f352.npz",
+    "frames": 144,
+    "duration_s": 5.964291666666666,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 1.0,
+    "per_feature_valid_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "8ba02cc8cfa2837ec5f7b20625d195f56c5dd0334cd3dcb8d396b2d31507a116",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 144,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_12.mp4",
+    "cache": "data/cache/poses/69d304144c15d6155822528b0c4b9598f480576cea36b89139f53686ff190fea.npz",
+    "frames": 113,
+    "duration_s": 4.671333333333333,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.5929203539823009,
+    "per_feature_valid_fraction": [
+      0.5929203539823009,
+      1.0,
+      0.5929203539823009,
+      1.0,
+      1.0,
+      0.7433628318584071,
+      0.5929203539823009
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "5326bbfa5315628138899e50c32aed9c594db85be1f7beea5d19ef180fee0f22",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 113,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_13.mp4",
+    "cache": "data/cache/poses/2a9b3123fdb8d2e5b857a9b93ab9e721ac79ed0aea177caf087c11cb1c2de98f.npz",
+    "frames": 130,
+    "duration_s": 5.380375,
+    "usable_2d_fraction": 0.823076923076923,
+    "usable_depth_fraction": 0.7461538461538462,
+    "per_feature_valid_fraction": [
+      0.9538461538461539,
+      0.7461538461538462,
+      0.9538461538461539,
+      0.7692307692307693,
+      0.9538461538461539,
+      0.7461538461538462,
+      0.7692307692307693
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "1200113a600aa951cc9cf28dbe85a626f4637df8c2fafb4d519169b92665c5ff",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 130,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_14.mp4",
+    "cache": "data/cache/poses/7c49d3a6c415b4c4552adfc56cbf8a616449f7221bb4ee29cd4d0927f5f2e2e4.npz",
+    "frames": 101,
+    "duration_s": 4.170833333333333,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.6633663366336634,
+    "per_feature_valid_fraction": [
+      1.0,
+      0.6633663366336634,
+      1.0,
+      0.6633663366336634,
+      1.0,
+      1.0,
+      0.6633663366336634
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "1106dee80bfed3e0c0fdd77c972bad769b0ff2c9104c6e181b5814a64bba5fd2",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 101,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_15.mp4",
+    "cache": "data/cache/poses/5ee609d1b4bc78721012d5faf40a0841ba46192ae14204b653ffad33bd78b33c.npz",
+    "frames": 280,
+    "duration_s": 11.636625,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.0,
+    "per_feature_valid_fraction": [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.21071428571428572,
+      0.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "db0f926b981a57c7172a25c97e6da6c17813e85b46052f5e4b26561f2536d7ff",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 280,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_16.mp4",
+    "cache": "data/cache/poses/7a4bd1ce7e148be0c8eecffb4893901d07b77274861378b96aca3c2662910989.npz",
+    "frames": 47,
+    "duration_s": 1.9185833333333333,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.9787234042553191,
+    "per_feature_valid_fraction": [
+      1.0,
+      0.9787234042553191,
+      1.0,
+      0.9787234042553191,
+      1.0,
+      1.0,
+      0.9787234042553191
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "06787667e242c7d0c22e6677ef300c209acdf771817c01cb023afeb41f6b508c",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 47,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_17.mp4",
+    "cache": "data/cache/poses/d358c1b328d88a8e62a001bb490a34c05ea3d66810c0965e6dab0f03f8d2c5ef.npz",
+    "frames": 110,
+    "duration_s": 4.36,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.4,
+    "per_feature_valid_fraction": [
+      1.0,
+      0.4,
+      1.0,
+      0.4,
+      1.0,
+      1.0,
+      0.4
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "b9783cba7174246884865b903d78c2c2d279528a0b2be03d95a25a529b4c7b1d",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 25.0,
+      "timestamp_fallback_frames": 0,
+      "frames": 110,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_18.mp4",
+    "cache": "data/cache/poses/94c110778f5d5cd08dbd5d85f6538e5eed6bfbd16493712f108d7b3836532f27.npz",
+    "frames": 93,
+    "duration_s": 3.68,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 1.0,
+    "per_feature_valid_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "662ea3e16246fcbba11e67b9424bdf1fb7cb65df2dd9542196aaed23e7cc2aa3",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 25.0,
+      "timestamp_fallback_frames": 0,
+      "frames": 93,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_19.mp4",
+    "cache": "data/cache/poses/275d249c8fd8be4347db1762cf63bcec350cdf286d0cddf66f1df4430e9acd34.npz",
+    "frames": 143,
+    "duration_s": 5.680000000000001,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 1.0,
+    "per_feature_valid_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "e1788ea9284d45656fc04dd771117522714dbbd59cea51d830d26a8b9f9f80fe",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 25.0,
+      "timestamp_fallback_frames": 0,
+      "frames": 143,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_20.mp4",
+    "cache": "data/cache/poses/ac40bef11bc90f93ea201a19f57b55eeacadc355ea7f739c5a46a4dad5873ec9.npz",
+    "frames": 233,
+    "duration_s": 7.741066666666667,
+    "usable_2d_fraction": 0.5665236051502146,
+    "usable_depth_fraction": 0.5965665236051502,
+    "per_feature_valid_fraction": [
+      0.6051502145922747,
+      0.6008583690987125,
+      1.0,
+      1.0,
+      1.0,
+      0.5965665236051502,
+      1.0
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "d40b681face29d092476bed55ac4e30b012840aafaf3fd3fef3a9fd4da631eef",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.97002997002997,
+      "timestamp_fallback_frames": 0,
+      "frames": 233,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_26.mp4",
+    "cache": "data/cache/poses/15de7b2b82badf1e99347b3ea7c105b9dcb971870af6afad1734afb291182393.npz",
+    "frames": 368,
+    "duration_s": 12.245566666666667,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.5625,
+    "per_feature_valid_fraction": [
+      0.5625,
+      1.0,
+      0.5625,
+      1.0,
+      1.0,
+      1.0,
+      0.5625
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "82f68ab34514fc639422cab3c8c303421927c0f9140eba4ca51920beee658b5d",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 29.97002997002997,
+      "timestamp_fallback_frames": 0,
+      "frames": 368,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  },
+  {
+    "video": "data/videos/squat/squat_29.mp4",
+    "cache": "data/cache/poses/8658a045a0731abf3f514a1abc224c69fb89b97b88e4916502871899f6f7539c.npz",
+    "frames": 55,
+    "duration_s": 2.25225,
+    "usable_2d_fraction": 1.0,
+    "usable_depth_fraction": 0.8545454545454545,
+    "per_feature_valid_fraction": [
+      0.8545454545454545,
+      1.0,
+      0.8545454545454545,
+      1.0,
+      1.0,
+      1.0,
+      0.8545454545454545
+    ],
+    "metadata": {
+      "signature": {
+        "schema": 1,
+        "video_sha256": "e53ea1bee49983222fe224692c488f3c2d081dc6af8194726aeec6e7903f5f4e",
+        "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+        "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+        "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+        "versions": {
+          "numpy": "2.1.3",
+          "opencv": "5.1.0",
+          "mediapipe": "1.2.3"
+        }
+      },
+      "fps": 23.976023976023978,
+      "timestamp_fallback_frames": 0,
+      "frames": 55,
+      "timing": "Pose + feature extraction, excludes decoding; includes warmup"
+    }
+  }
+]

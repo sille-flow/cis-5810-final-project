@@ -1,0 +1,507 @@
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no"  "Group_53_Midpoint_Report.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./Group_53_Midpoint_Report.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-14>
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/size10.clo))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/xurl/xurl.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty)
+(./tables/metrics_macros.tex)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+
+LaTeX Warning: Citation `bazarevsky2020' on page 1 undefined on input line 76.
+
+
+LaTeX Warning: Citation `mediapipe' on page 1 undefined on input line 76.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd) [1{/usr/local/texl
+ive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/
+texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2025/texmf-dist/fon
+ts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/l
+m/lm-mathsy.enc} <./figures/pipeline.png>]
+
+LaTeX Warning: Citation `khorasani2024' on page 2 undefined on input line 101.
+
+(./tables/dataset.tex)
+
+LaTeX Warning: Citation `mediapipe' on page 2 undefined on input line 151.
+
+[2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/lo
+cal/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+(./tables/results.tex) [3 <./figures/method_comparison.png>]
+(./tables/counts.tex) [4 <./figures/hybrid_case.png>] [5 <./figures/failure_tra
+ces.png>] (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+No file Group_53_Midpoint_Report.bbl.
+[6{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+Package rerunfilecheck Warning: File `Group_53_Midpoint_Report.out' has changed
+.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/lo
+cal/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2025/texm
+f-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2025/texmf-dist/fon
+ts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/p
+ublic/lm/lmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lm
+r10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></u
+sr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/tex
+live/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
+/public/lm/lmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/
+lmtt10.pfb>
+Output written on /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5
+810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf (6 pages, 584951 bytes
+).
+Transcript written on /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/
+cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log.
+Latexmk: Getting log file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log'
+Latexmk: Examining '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.fls'
+Latexmk: Examining '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log'
+Latexmk: References changed.
+Latexmk: Log file says output to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf'
+Latexmk: Log file says output to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf'
+  ===Source file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl' for 'pdflatex'
+Create bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report'...
+Rule 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report'
+------------
+Latexmk: Change directory to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/Users/kevin/cis-5810-final-project/data/reports/midpoint:/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no:'
+  BSTINPUTS='/Users/kevin/cis-5810-final-project/data/reports/midpoint:'.
+------------
+Running 'bibtex  "Group_53_Midpoint_Report.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2025)
+The top-level auxiliary file: Group_53_Midpoint_Report.aux
+The style file: plain.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '/Users/kevin/cis-5810-final-project/data/reports/midpoint'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.aux
+  /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl
+  /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no"  "Group_53_Midpoint_Report.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./Group_53_Midpoint_Report.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-14>
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/size10.clo))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/xurl/xurl.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty)
+(./tables/metrics_macros.tex)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.out)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.out)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+
+LaTeX Warning: Citation `bazarevsky2020' on page 1 undefined on input line 76.
+
+
+LaTeX Warning: Citation `mediapipe' on page 1 undefined on input line 76.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd) [1{/usr/local/texl
+ive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/
+texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2025/texmf-dist/fon
+ts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/l
+m/lm-mathsy.enc} <./figures/pipeline.png>]
+
+LaTeX Warning: Citation `khorasani2024' on page 2 undefined on input line 101.
+
+(./tables/dataset.tex)
+
+LaTeX Warning: Citation `mediapipe' on page 2 undefined on input line 151.
+
+[2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/lo
+cal/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+(./tables/results.tex) [3 <./figures/method_comparison.png>]
+(./tables/counts.tex) [4 <./figures/hybrid_case.png>] [5 <./figures/failure_tra
+ces.png>] (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.bbl) [6{/usr/local/texlive/2025/texmf-dist/
+fonts/enc/dvips/lm/lm-ts1.enc}]
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/lo
+cal/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2025/texm
+f-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2025/texmf-dist/fon
+ts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/p
+ublic/lm/lmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lm
+r10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></u
+sr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/tex
+live/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmri9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/
+public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/
+lmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5
+810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf (6 pages, 629200 bytes
+).
+Transcript written on /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/
+cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log.
+Latexmk: Getting log file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log'
+Latexmk: Examining '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.fls'
+Latexmk: Examining '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log'
+Latexmk: Found input bbl file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf'
+Latexmk: Log file says output to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf'
+  ===Source file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report'...
+Rule 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report':  Reasons for rerun
+Changed files or newly in use/created:
+  /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.aux
+
+------------
+Run number 2 of rule 'bibtex /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report'
+------------
+Latexmk: Change directory to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/Users/kevin/cis-5810-final-project/data/reports/midpoint:/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no:'
+  BSTINPUTS='/Users/kevin/cis-5810-final-project/data/reports/midpoint:'.
+------------
+Running 'bibtex  "Group_53_Midpoint_Report.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2025)
+The top-level auxiliary file: Group_53_Midpoint_Report.aux
+The style file: plain.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '/Users/kevin/cis-5810-final-project/data/reports/midpoint'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.aux
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no"  "Group_53_Midpoint_Report.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./Group_53_Midpoint_Report.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-14>
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/size10.clo))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/xurl/xurl.sty)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty)
+(./tables/metrics_macros.tex)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.out)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.out)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd) [1{/usr/local/texl
+ive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/
+texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2025/texmf-dist/fon
+ts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/l
+m/lm-mathsy.enc} <./figures/pipeline.png>] (./tables/dataset.tex) [2{/usr/local
+/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2
+025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] (./tables/results.tex)
+[3 <./figures/method_comparison.png>] (./tables/counts.tex) [4 <./figures/hybri
+d_case.png>] [5 <./figures/failure_traces.png>]
+(/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.bbl) [6{/usr/local/texlive/2025/texmf-dist/
+fonts/enc/dvips/lm/lm-ts1.enc}]
+(/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-late
+x-ndd7g0no/Group_53_Midpoint_Report.aux) )</usr/local/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
+/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm
+/lmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmex10.pfb
+></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/loc
+al/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/
+2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-
+dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/
+type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public
+/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmri10.p
+fb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmri9.pfb></usr/lo
+cal/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2025/texm
+f-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2025/texmf-dist/fon
+ts/type1/public/lm/lmtt9.pfb>
+Output written on /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5
+810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf (6 pages, 629159 bytes
+).
+Transcript written on /private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/
+cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log.
+Latexmk: Getting log file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log'
+Latexmk: Examining '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.fls'
+Latexmk: Examining '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.log'
+Latexmk: Found input bbl file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl'
+Latexmk: Log file says output to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf'
+Latexmk: Log file says output to '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf'
+  ===Source file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.pdf) are up-to-date
+
+
+Latexmk: Missing bbl file '/private/var/folders/lw/v_1gpg_s2q35xlz12_b7h_bw0000gn/T/cis5810-midpoint-latex-ndd7g0no/Group_53_Midpoint_Report.bbl' in following:
+ No file Group_53_Midpoint_Report.bbl.
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: Using bibtex to make bibliography file(s).

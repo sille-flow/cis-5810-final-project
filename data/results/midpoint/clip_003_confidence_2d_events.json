@@ -1,0 +1,18 @@
+[
+  {
+    "start_s": 0.0,
+    "bottom_s": 0.0,
+    "end_s": 0.32,
+    "label": "shallow",
+    "max_depth": 0.3371511248324722,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 1.6,
+    "bottom_s": 2.52,
+    "end_s": 3.4000000000000004,
+    "label": "shallow",
+    "max_depth": 0.7215669808318126,
+    "coverage": 1.0
+  }
+]

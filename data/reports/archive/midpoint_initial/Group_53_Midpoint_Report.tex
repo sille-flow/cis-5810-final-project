@@ -1,0 +1,275 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,array,graphicx,amsmath,xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\captionsetup{hypcap=false}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{20354C}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.25em,itemsep=2pt,topsep=3pt}
+\hypersetup{pdftitle={Real-Time Gym Form Correction: Midpoint Report},pdfauthor={Ellis Charles and Kevin Xue}}
+\graphicspath{{figures/}}
+\input{tables/metrics_macros.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Real-Time Gym Form Correction}\par
+\vspace{5pt}
+{\large CIS 5810 Midpoint Report --- Group 53}\par
+\vspace{5pt}
+Ellis Charles: \texttt{chaelli@engineering.upenn.edu}\\
+Kevin Xue: \texttt{kevinxue@engineering.upenn.edu}\\
+\vspace{3pt}
+November 22, 2026
+\end{center}
+
+\section*{Summary}
+We are developing a webcam-based exercise assistant that counts squats and
+provides depth feedback. At the midpoint, we focus on whether smoothing,
+reference-relative pose features, and temporal checks improve a fixed-angle
+baseline. On six development clips containing 17 human-labeled attempts,
+smoothing reduces mean absolute counting error from \BaseMAE{} to
+\SmoothMAE{} repetitions per clip. Reference and temporal variants also achieve
+\RefMAE{}, with two exactly counted clips rather than one. However, their
+accepted-depth count errors increase, and temporal checks produce no additional
+gain on this sample. These results support further iteration on tracking
+continuity and calibration, rather than a claim of validated form correction.
+
+\section{Goals, audience, and scope}
+Our audience is people exercising without a trainer. The intended application
+shows a pose skeleton, completed-attempt count, and depth feedback on a camera
+feed. Our evaluated task is narrower than general exercise safety: squat
+counting and accepted-depth totals. We use the agreed visible criterion of
+the hip crease reaching knee-top height. We do not evaluate knee injury risk,
+general technique correctness, or multiple-exercise recognition in this pilot.
+
+\section{System and pipeline}
+MediaPipe Pose Landmarker Lite supplies image and estimated world landmarks;
+the pretrained model is not retrained. BlazePose motivates this use of efficient
+pose estimation for fitness applications~\cite{bazarevsky2020,mediapipe}.
+Our contribution is the feature processing, state tracking, calibration,
+feedback, and reproducible evaluation around that model.
+\begin{center}
+\includegraphics[width=\linewidth]{pipeline.png}
+\captionof{figure}{The same cached pose stream feeds all four configurations.
+Human clip totals are used for evaluation, not to construct predicted events.}
+\end{center}
+Every decoded frame keeps its timestamp and missing values. Caches retain
+landmarks, visibility, features, extraction timing, and hashes of the video,
+model, and extractor. This avoids re-running pose estimation differently for
+each configuration. The library code, command-line workflows, data, and
+generated evidence are separated in the repository.
+
+\subsection*{Baseline}
+The baseline follows the original proposal's knee-angle state machine. It
+selects the more visible leg, starts an attempt below $150^\circ$, and completes
+it after returning above $160^\circ$. The attempt receives an accepted-depth
+label if its minimum image-space knee angle is at most $95^\circ$. These fixed
+thresholds are engineering starting points, not validated anatomical standards.
+
+\clearpage
+\section{Data and evaluation protocol}
+We use RGB footage from Khorasani's \emph{Gym Members Exercise Dataset}
+on Kaggle~\cite{khorasani2024}. The local archive contains 29 squat clips
+(approximately 297 seconds). We reviewed sampled frames to identify cropped,
+split-screen, edited, and potentially usable footage. We selected one separate
+reference clip and six development clips, preserving the original video files.
+The selected evaluation clips contain 17 completed attempts, of which 15 were
+labeled as meeting the depth criterion. Calibration clip 11 is not scored.
+
+\begin{center}
+\input{tables/dataset.tex}
+\captionof{table}{Pilot inputs. Depth coverage is the fraction of frames with
+the three features required by the reference method, not depth-label accuracy.
+Durations use decoded timestamp spans.}
+\end{center}
+
+The team supplied one total completed-attempt count and one accepted-depth
+total per evaluation video. Partial cycles at clip boundaries are excluded from
+the human completed-attempt target. Clip 4 has the note ``first one bad'' and
+three accepted-depth repetitions out of four. Both members reviewed the
+criterion and a subset of counts; inter-rater agreement was not quantified.
+Depth judgments in front views remain less directly observable than side views.
+
+One acceptable reference squat in clip 11 is annotated at 0.539 seconds
+(start), 2.523 seconds (bottom), and 4.830 seconds (return). Only this reference
+window fits the standing/bottom anchors. We retain the supplied source groups:
+\texttt{gym\_b} for calibration and \texttt{gym\_a}, \texttt{tutorial\_c}, and
+\texttt{tutorial\_d} for development. The runner rejects duplicate video bytes
+and source groups crossing splits. Participant entries are the placeholder
+\texttt{video}; they do not establish distinct or held-out identities.
+
+For $N=6$ evaluation clips, we report count mean absolute error and the fraction
+whose predicted total exactly matches the human total:
+\[
+\mathrm{MAE}=\frac{1}{N}\sum_{i=1}^{N}|\widehat n_i-n_i|,
+\qquad
+\mathrm{Exact}=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}[\widehat n_i=n_i].
+\]
+Accepted-depth count MAE uses the same definition with the accepted totals.
+These aggregate labels cannot support per-repetition detection F1, shallow
+classification F1, or event-level depth accuracy. No zero-attempt control clips
+are included, so false-positive behavior during standing or walking is untested.
+
+We compare all four configurations on identical caches and retain the existing
+configuration without tuning it to these results. All scored clips are marked
+\texttt{dev}; this is a small development-set pilot, not a final held-out test.
+MediaPipe's monocular world coordinates are model estimates rather than motion
+capture ground truth~\cite{mediapipe}.
+
+\clearpage
+\section{Baseline results and three development iterations}
+\begin{center}
+\input{tables/results.tex}
+\captionof{table}{Measured comparison on the same six clips. Lower MAE is
+better. The reference and temporal methods have identical predicted events
+throughout this pilot.}
+\end{center}
+
+\subsection{Iteration 1: reliable 2D tracking}
+The baseline overcounts on all three oblique gym clips, including 10 predictions
+against four human attempts in clip 5. We add causal exponential smoothing
+with a time constant of 0.08 seconds, and cancel pending attempts after tracking
+gaps exceeding 0.25 seconds. Count MAE falls from \BaseMAE{} to \SmoothMAE{}
+(a \CountReduction{}\% reduction). In clip 5, predictions fall from 10 to five.
+Exact-count rate stays at 1/6, and depth-count MAE worsens from \BaseDepthMAE{}
+to \SmoothDepthMAE{}. Smoothing helps count stability but does not solve
+view-dependent depth decisions.
+
+\subsection{Iteration 2: reference-relative depth}
+We replace the image-angle signal with torso-normalized hip height and both
+world-space knee angles. For each feature $q_j$, standing anchor $s_j$ and
+bottom anchor $b_j$ define $r_j=(s_j-q_j)/(s_j-b_j)$. Our depth signal is
+$d=0.5r_{\mathrm{hip}}+0.5\min(r_{\mathrm{left}},r_{\mathrm{right}})$.
+Movement starts at $d\geq0.25$, standing returns at $d\leq0.12$, and accepted
+depth requires a peak of at least 0.8. Count MAE remains \RefMAE{}, while exact
+counts rise to 2/6. Clip 18 improves from zero to one prediction, but clip 26
+regresses from three to zero. Depth-count MAE rises to \RefDepthMAE{}; reference
+calibration does not transfer reliably enough across these views and people.
+
+\subsection{Iteration 3: temporal attempt validation}
+We add a minimum duration of 0.6 seconds, observed ascent, 0.08 seconds of depth
+dwell, and an unclear decision below 80\% observation coverage. These tests
+are intended to reject short spurious motions and avoid confident depth
+feedback from interrupted observations. On this pilot, all reference-method
+events already pass the added checks: counts and labels are unchanged, so
+\emph{no additional empirical benefit is demonstrated}. Synthetic regression
+tests exercise these rules, but do not establish real-video effectiveness.
+
+\begin{center}
+\includegraphics[width=\linewidth]{method_comparison.png}
+\captionof{figure}{Counting improves relative to the baseline while
+accepted-depth counting worsens. More sophisticated processing is not uniformly better.}
+\end{center}
+
+\clearpage
+\section{Failure analysis and practical performance}
+\begin{center}
+\input{tables/counts.tex}
+\captionof{table}{Completed-attempt predictions. Aggregate MAE alone hides
+opposing changes: reference tracking helps the front view but misses side-view attempts.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{failure_traces.png}
+\captionof{figure}{Top: clip 5 has frequent 2D threshold crossings. Bottom:
+clip 26 loses the bilateral geometry required for continuous reference tracking.
+Shaded spans are missing features, not human repetition intervals.}
+\end{center}
+
+\textbf{Threshold chatter.} Eight of the baseline's ten events in clip 5 last
+less than 0.6 seconds. Alongside the trace, this supports noise/threshold
+chatter as a failure explanation, although event-level labels would be needed
+to locate each false event. The frame-wise choice of leg and background/occlusion
+conditions are additional factors to investigate.
+
+\textbf{Missing geometry.} Clip 26 has 56.25\% usable depth-feature frames and
+a maximum 2.04-second interval between valid observations, exceeding the
+0.25-second gap policy. The reference tracker is unarmed on 88.0\% of frames
+and counts zero attempts, whereas the 2D baseline counts all three. Clip 17
+similarly has 40\% depth coverage and a 1.72-second valid-observation gap.
+
+\textbf{Calibration transfer.} Clips 2 and 4 never reach raw relative depth
+0.8 (their maxima are 0.45 and 0.65), despite human depth totals of four and
+three. This is evidence of disagreement between the calibrated signal and
+the labels, not proof that either represents general biomechanical correctness.
+
+\textbf{Timing.} Cached per-clip median pose-plus-feature extraction times
+range from 5.84 to 6.54 ms/frame on the local macOS arm64 environment. Fresh
+counter medians are approximately 0.0004--0.0039 ms/frame and are sensitive to
+timer resolution. These measurements exclude decoding, display, and camera
+buffering; end-to-end webcam latency has not been established.
+
+\clearpage
+\section{Remaining work, timeline, and responsibilities}
+The midpoint establishes a reproducible comparison, not a reliable coaching
+system. The small sample, unknown identities, front-view label ambiguity, one
+reference cycle, and lack of negative controls limit the conclusions. We have
+not benchmarked MoveNet or general exercise recognition. The live demo uses
+the same temporal counter, but a new end-to-end webcam and backup-video check
+remains part of demonstration preparation.
+
+Our next iterations will address the failure mechanisms observed here rather
+than select thresholds solely to improve the six reported scores:
+\begin{itemize}
+\item Test unilateral/partially observed depth features with explicit uncertainty,
+instead of requiring both legs to remain visible throughout a cycle.
+\item Test calibration from multiple acceptable cycles or views, and measure
+whether depth agreement transfers to untouched source groups.
+\item Add labeled short/noisy motions and standing/walking controls to measure
+when temporal checks help and when they suppress valid attempts.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.19\linewidth}Xp{0.19\linewidth}@{}}
+\toprule
+Target & Milestone & Lead / support\\
+\midrule
+Nov. 22 & Complete pilot comparison, diagnostic plots, and midpoint report & Both\\
+Nov. 23--25 & Inspect missing geometry, refine uncertainty handling, add boundary/negative cases & Ellis / Kevin\\
+Nov. 26--29 & Evaluate multi-reference calibration and temporal checks on new dev conditions & Kevin / Ellis\\
+Nov. 30--Dec. 3 & Freeze settings, label untouched source groups, evaluate, measure full demo latency & Both\\
+Dec. 4--6 & Rehearse five-minute presentation, record backup, attend Demo Day on Dec. 6 & Both\\
+Dec. 7--10 & Analyze post-midpoint iterations, finalize report and supporting materials by Dec. 10 & Both\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+As assigned in the proposal, Ellis leads pose-estimation integration and video
+processing; Kevin leads movement-state tracking and corrective feedback.
+Both members contribute annotation review, integration, evaluation interpretation,
+and the presentation. The table gives planned responsibilities for the next phase.
+
+\subsection*{Reproducibility and attribution}
+The evidence package includes the human-input CSVs, exact configuration,
+reference anchors, per-frame predictions, input/model/code hashes, and the
+comparison tables. The command is
+\texttt{.venv/bin/python scripts/evaluation/run\_clip\_counts.py}.
+The automated regression suite passes 42 tests; this is software validation,
+not an additional accuracy dataset. MediaPipe/BlazePose and the public video
+dataset are credited below. The earlier MM-Fit inventory and phase-template
+prototype are outside the scored experiment.
+
+\textbf{AI-use disclosure.} OpenAI Codex assisted with implementation and
+refactoring of pipeline/evaluation code, tests, data organization, diagnostics,
+and report writing/LaTeX preparation. Generated code and prose were incorporated
+into the project. Human counts, accepted-depth totals, reference timestamps,
+and the agreed depth rule were supplied by the team; model predictions were
+not used as ground-truth labels.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

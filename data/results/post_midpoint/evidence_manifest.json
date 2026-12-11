@@ -1,0 +1,125 @@
+{
+  "cache_signatures": {
+    "archive_squat_11": {
+      "schema": 1,
+      "video_sha256": "8ba02cc8cfa2837ec5f7b20625d195f56c5dd0334cd3dcb8d396b2d31507a116",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    },
+    "archive_squat_2": {
+      "schema": 1,
+      "video_sha256": "c4aabb19481ea2387901bcaf741cbdd0c6ae2023e23fdc135eddd34eab992e28",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    },
+    "archive_squat_4": {
+      "schema": 1,
+      "video_sha256": "5275ffa215be01d33084ad25543e99496d3ade733b6f4d45ecd907bb42b01a49",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    },
+    "archive_squat_5": {
+      "schema": 1,
+      "video_sha256": "96aa295a1f87d255bf96616a459a26568bca210d1713902d819bccf1dc0ac728",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    },
+    "archive_squat_17": {
+      "schema": 1,
+      "video_sha256": "b9783cba7174246884865b903d78c2c2d279528a0b2be03d95a25a529b4c7b1d",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    },
+    "archive_squat_18": {
+      "schema": 1,
+      "video_sha256": "662ea3e16246fcbba11e67b9424bdf1fb7cb65df2dd9542196aaed23e7cc2aa3",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    },
+    "archive_squat_26": {
+      "schema": 1,
+      "video_sha256": "82f68ab34514fc639422cab3c8c303421927c0f9140eba4ca51920beee658b5d",
+      "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "feature_sha256": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+      "extractor_sha256": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+      "pose_stream_sha256": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+      "versions": {
+        "numpy": "2.1.3",
+        "opencv": "5.1.0",
+        "mediapipe": "1.2.3"
+      }
+    }
+  },
+  "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+  "code_sha256": {
+    "src/__init__.py": "f6c380fc3b9978b695f33604f7a134da943a5e4b4123fc4242d524de78e3a5c8",
+    "src/evaluation/__init__.py": "55496b0e379d7b716c992d5120d3eccd7d7a86833e91f788b54127f0b5db8dce",
+    "src/evaluation/annotations.py": "23640c1e51c78205dc8ce1217c382336a70ba7c249b4926f85db195246ae0bde",
+    "src/evaluation/clip_counts.py": "6e00369cf6db654a6637117e0c704bf4065d431503552ff540f69fec892fa61c",
+    "src/evaluation/data.py": "0be420d2ca2cb1314dcd5418d5162d4147af0c17d63bfe340b6f37e78642d374",
+    "src/evaluation/metrics.py": "814ab8bfb2707f9ad45046662a53ac70efb20425ef5f943aed94ab8c8ce3db61",
+    "src/experimental/__init__.py": "10aa4b60c6881e374d78c6f6e70db0f8540e48bbe30a583d10c7d20041e1329f",
+    "src/experimental/exercise_selector.py": "fe84c2ea75dafce8dc7a1832a22a98b2461a0756ffc3e0e441436d95371dea9b",
+    "src/experimental/realtime_matcher.py": "c45e4968a39061e66cc83068a66d14f83d95cfce4a1f3ba346139d14b8454211",
+    "src/experimental/rep_counting.py": "b58bf71a3bfab3860451140a110a87c0c784819fb78fb109c1f2eed5ab861f71",
+    "src/experimental/synthetic.py": "25cd5c28102c0f8f34b55925f0e1177088c41bfcac0aa17fd3dce2989aca7add",
+    "src/experimental/template.py": "f203e984397fecbca6f51a29495062326b8be658bef82efc8aa5ee2f1d3d1948",
+    "src/pose/__init__.py": "b20c48a81b1a53f876c276756623ff433d44ee03d45b92a0479d9a8a37472513",
+    "src/pose/cache.py": "d87f6ba69f55b5c27d00e384199c2cb471b942711e0398571ca7ab4160b78241",
+    "src/pose/features.py": "24275b16787de060302dc952bfda896103d0ebcd575934b6e9647c9c4fa13f34",
+    "src/pose/stream.py": "02da6339c0b2389d41d01324ac35675c8770432996172d2b279780bc65db3e21",
+    "src/squat/__init__.py": "96fff3f45d5bbafabb8e6b7b46391cb3a33989b5acfc33b4e75466ab3791727f",
+    "src/squat/baseline.py": "884277fb5d85d3cfc3d0194e3561c1839e8948a6b80b0459a913cb573fc9f7c1",
+    "src/squat/hybrid.py": "c6bb731fc9ae8ea84a6661a681c28d2127174ca54e0454a5f07fb61b1b6d2bec",
+    "src/squat/tracking.py": "eac6ceabe51e7cdb1cec3528cbe8921a48d38ef5adf5e7644cf30b65d80487a2",
+    "src/visualization/__init__.py": "dcde0618ae5456f4ab82bdef6119ee77f6fcab659b8e124ea19b48c584701839",
+    "src/visualization/overlay.py": "901aa98d6abf131ee6aa33d8b01370d0f092bbf8fd0de4c45a993137d633403e",
+    "scripts/evaluation/run_clip_counts.py": "d78cca9fc3ade13ad17acbf35a02f7ced876c69266ae00fb0050bc280484c6d2"
+  },
+  "human_inputs": {
+    "clip_counts.csv": "1a84debbfa5e83f91c44bcf2e270a54a5a5eca1022402b95e88e8668ef94891f",
+    "reference_reps.csv": "6c9850bcf697988f359495654f9515376d85522a403b3f73dd5b2f4d7a06516b"
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "start_s": 8.641666666666667,
+    "bottom_s": 8.775,
+    "end_s": 9.141666666666667,
+    "label": "acceptable",
+    "max_depth": 1.0495210858623383,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 11.076666666666668,
+    "bottom_s": 11.176666666666668,
+    "end_s": 11.343333333333334,
+    "label": "shallow",
+    "max_depth": 0.6481665022120835,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 11.71,
+    "bottom_s": 11.71,
+    "end_s": 11.776666666666667,
+    "label": "shallow",
+    "max_depth": 0.40134543651743826,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 11.943333333333333,
+    "bottom_s": 12.043333333333335,
+    "end_s": 12.176666666666668,
+    "label": "shallow",
+    "max_depth": 0.5725397476238783,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 14.346666666666668,
+    "bottom_s": 14.446666666666667,
+    "end_s": 14.646666666666668,
+    "label": "shallow",
+    "max_depth": 0.7658789088147199,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 14.713333333333335,
+    "bottom_s": 15.38,
+    "end_s": 15.780000000000001,
+    "label": "shallow",
+    "max_depth": 0.8939375456213569,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 17.348333333333333,
+    "bottom_s": 17.781666666666666,
+    "end_s": 18.483333333333334,
+    "label": "acceptable",
+    "max_depth": 1.6105897515667422,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 18.55,
+    "bottom_s": 18.55,
+    "end_s": 18.583333333333336,
+    "label": "shallow",
+    "max_depth": 0.7048532790935186,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 18.616666666666667,
+    "bottom_s": 18.616666666666667,
+    "end_s": 18.650000000000002,
+    "label": "shallow",
+    "max_depth": 0.5936288150953114,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 18.75,
+    "bottom_s": 18.75,
+    "end_s": 18.883333333333333,
+    "label": "shallow",
+    "max_depth": 0.39041873548584327,
+    "coverage": 1.0
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "start_s": 0.8675333333333334,
+    "bottom_s": 2.3356666666666666,
+    "end_s": 3.3033,
+    "label": "acceptable",
+    "max_depth": 1.7592446693688046,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 5.372033333333333,
+    "bottom_s": 6.940266666666667,
+    "end_s": 7.7077,
+    "label": "acceptable",
+    "max_depth": 1.706716861135908,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 9.642966666666668,
+    "bottom_s": 10.9109,
+    "end_s": 11.911900000000001,
+    "label": "acceptable",
+    "max_depth": 1.7247824535697678,
+    "coverage": 1.0
+  }
+]

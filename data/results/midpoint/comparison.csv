@@ -1,0 +1,7 @@
+clip_id,human_count,human_acceptable_depth_count,baseline,baseline_accepted_depth,confidence_2d,confidence_2d_accepted_depth,reference_3d,reference_3d_accepted_depth,temporal_3d,temporal_3d_accepted_depth
+archive_squat_2,4,4,6,0,3,0,3,0,3,0
+archive_squat_4,4,3,7,1,6,0,3,0,3,0
+archive_squat_5,4,4,10,2,5,1,4,1,4,1
+archive_squat_17,1,0,2,0,2,0,0,0,0,0
+archive_squat_18,1,1,0,0,0,0,1,0,1,0
+archive_squat_26,3,3,3,3,3,3,0,0,0,0

@@ -1,0 +1,31 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{bazarevsky2020}
+\citation{mediapipe}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Goals, audience, and scope}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}System and pipeline}{1}{section.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The same cached pose stream feeds all five configurations. Human clip totals are used for evaluation, not to construct predicted events.}}{1}{figure.1}\protected@file@percent }
+\citation{khorasani2024}
+\citation{mediapipe}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Data and evaluation protocol}{2}{section.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Pilot inputs. Depth coverage is the fraction of frames with the three features required by the reference method, not depth-label accuracy. Durations use decoded timestamp spans.}}{2}{table.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Baseline and initial development iterations}{3}{section.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Measured comparison on the same six clips. Lower MAE is better. Reference and temporal predictions are identical. The hybrid row is the adaptive follow-up described on the next page. Unclear counts are depth abstentions.}}{3}{table.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Iteration 1: reliable 2D tracking}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Iteration 2: reference-relative depth}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Iteration 3: temporal attempt validation}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Counting improves relative to the baseline while depth-count errors remain above the baseline. The hybrid includes explicit uncertainty and should not be interpreted as independently validated.}}{3}{figure.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Iteration 4: independent counting and depth evidence}{4}{section.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces All completed-attempt predictions. The hybrid recovers clip 26 but still misses clip 18 and undercounts three oblique gym clips.}}{4}{table.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Clip 26 file replay counts three attempts with the same tracker used offline. Two receive accepted depth; one remains unclear. This checks prerecorded-video integration, not live-camera latency.}}{4}{figure.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Failure analysis and practical performance}{5}{section.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Top: clip 5 has frequent 2D threshold crossings. Bottom: clip 26 loses the bilateral geometry required for continuous reference tracking. Shaded spans are missing features, not human repetition intervals.}}{5}{figure.4}\protected@file@percent }
+\bibstyle{plain}
+\bibdata{references}
+\bibcite{bazarevsky2020}{1}
+\bibcite{mediapipe}{2}
+\bibcite{khorasani2024}{3}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Remaining work, timeline, and responsibilities}{6}{section.7}\protected@file@percent }
+\gdef \@abspage@last{6}

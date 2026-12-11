@@ -1,0 +1,8 @@
+clip_id,split,human_attempts,human_acceptable_depth_reps,notes,path,source_group,participant,view
+archive_squat_11,reference,,,,../videos/squat/squat_11.mp4,gym_b,unknown,oblique
+archive_squat_2,dev,,,,../videos/squat/squat_2.MOV,gym_a,unknown,oblique
+archive_squat_4,dev,,,,../videos/squat/squat_4.MOV,gym_a,unknown,oblique
+archive_squat_5,dev,,,,../videos/squat/squat_5.MOV,gym_a,unknown,oblique
+archive_squat_17,dev,,,,../videos/squat/squat_17.mp4,tutorial_c,unknown,side
+archive_squat_18,dev,,,,../videos/squat/squat_18.mp4,tutorial_c,unknown,front
+archive_squat_26,dev,,,,../videos/squat/squat_26.mp4,tutorial_d,unknown,side

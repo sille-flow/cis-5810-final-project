@@ -1,0 +1,5 @@
+date,stage,change,count_mae,depth_count_mae,interpretation
+2026-11-22,baseline,Fixed 2D thresholds,2.1666666666666665,1.5,Controlled configuration comparison on the same six dev clips; no held-out claim.
+2026-11-22,confidence_2d,Causal smoothing and tracking-gap handling,1.0,1.8333333333333333,Controlled configuration comparison on the same six dev clips; no held-out claim.
+2026-11-22,reference_3d,Reference-relative bilateral depth,1.0,2.3333333333333335,Controlled configuration comparison on the same six dev clips; no held-out claim.
+2026-11-22,temporal_3d,"Duration, ascent, dwell and coverage checks",1.0,2.3333333333333335,Controlled configuration comparison on the same six dev clips; no held-out claim.

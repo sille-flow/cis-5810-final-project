@@ -1,0 +1,34 @@
+[
+  {
+    "start_s": 7.506666666666667,
+    "bottom_s": 8.841666666666667,
+    "end_s": 9.741666666666667,
+    "label": "shallow",
+    "max_depth": 0.649258371406051,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 10.943333333333333,
+    "bottom_s": 12.110000000000001,
+    "end_s": 12.845,
+    "label": "shallow",
+    "max_depth": 0.6247846658302249,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 13.811666666666667,
+    "bottom_s": 14.88,
+    "end_s": 15.88,
+    "label": "shallow",
+    "max_depth": 0.7711290446029401,
+    "coverage": 1.0
+  },
+  {
+    "start_s": 16.815,
+    "bottom_s": 17.916666666666668,
+    "end_s": 18.950000000000003,
+    "label": "acceptable",
+    "max_depth": 0.8122817509020004,
+    "coverage": 1.0
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "start_s": 1.135,
+    "bottom_s": 2.335,
+    "end_s": 2.6350000000000007,
+    "label": "shallow",
+    "max_depth": 0.4499133564441128,
+    "coverage": 1.0,
+    "count_coverage": 1.0,
+    "depth_hold_s": 0.0
+  },
+  {
+    "start_s": 3.87,
+    "bottom_s": 4.07,
+    "end_s": 4.9383333333333335,
+    "label": "shallow",
+    "max_depth": 0.39963361923385443,
+    "coverage": 1.0,
+    "count_coverage": 1.0,
+    "depth_hold_s": 0.0
+  },
+  {
+    "start_s": 9.641666666666667,
+    "bottom_s": 9.908333333333333,
+    "end_s": 10.308333333333334,
+    "label": "shallow",
+    "max_depth": 0.35533064826067096,
+    "coverage": 1.0,
+    "count_coverage": 1.0,
+    "depth_hold_s": 0.0
+  }
+]

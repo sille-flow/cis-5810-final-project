@@ -1,0 +1,6 @@
+date,stage,change,count_mae,depth_count_mae,interpretation
+2026-11-22,baseline,Fixed 2D thresholds,2.1666666666666665,1.5,Original four methods evaluated on the same six development clips.
+2026-11-22,confidence_2d,Causal smoothing and tracking-gap handling,1.0,1.8333333333333333,Original four methods evaluated on the same six development clips.
+2026-11-22,reference_3d,Reference-relative bilateral depth,1.0,2.3333333333333335,Original four methods evaluated on the same six development clips.
+2026-11-22,temporal_3d,"Duration, ascent, dwell and coverage checks",1.0,2.3333333333333335,Original four methods evaluated on the same six development clips.
+2026-11-22,hybrid_2d,Validated 2D counts with independent depth uncertainty,0.6666666666666666,2.0,Developed after reviewing these six clips; needs testing on new videos.

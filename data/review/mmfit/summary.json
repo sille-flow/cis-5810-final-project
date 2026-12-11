@@ -1,0 +1,19 @@
+{
+  "sessions": 21,
+  "sets": 616,
+  "sets_by_exercise": {
+    "squats": 64,
+    "pushups": 65,
+    "dumbbell_shoulder_press": 60,
+    "lunges": 62,
+    "dumbbell_rows": 64,
+    "situps": 65,
+    "tricep_extensions": 64,
+    "bicep_curls": 59,
+    "lateral_shoulder_raises": 56,
+    "jumping_jacks": 57
+  },
+  "videos": [],
+  "incomplete_sets": 3,
+  "note": "Coverage assumes inclusive label endpoints; labels are set-level, not form labels."
+}

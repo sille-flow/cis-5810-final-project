@@ -1,0 +1,38 @@
+{
+  "method": "hybrid_2d",
+  "attempts": 3,
+  "accepted_depth": 2,
+  "uncertain_depth": 1,
+  "events": [
+    {
+      "start_s": 0.868,
+      "bottom_s": 2.336,
+      "end_s": 3.303,
+      "label": "acceptable",
+      "max_depth": 0.9318303680898598,
+      "coverage": 0.9318275154004105,
+      "count_coverage": 0.9999999999999998,
+      "depth_hold_s": 0.7010000000000001
+    },
+    {
+      "start_s": 5.372,
+      "bottom_s": 6.94,
+      "end_s": 7.708,
+      "label": "acceptable",
+      "max_depth": 0.9215102169749189,
+      "coverage": 0.9143835616438355,
+      "count_coverage": 1.0,
+      "depth_hold_s": 0.6340000000000003
+    },
+    {
+      "start_s": 9.643,
+      "bottom_s": 10.911,
+      "end_s": 11.912,
+      "label": "unclear",
+      "max_depth": 0.9335903815405047,
+      "coverage": 0.8823270163067433,
+      "count_coverage": 1.0,
+      "depth_hold_s": 0.6339999999999986
+    }
+  ]
+}
